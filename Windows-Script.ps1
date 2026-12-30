@@ -93,6 +93,10 @@ catch{
 try{
 $signatureAge = (Get-MpComputerStatus).AntivirusSignatureAge
 
+if ($null -eq $signatureAge)
+{
+    throw "Defender signature age is unavailable"
+}
 
 if ($signatureAge -le 3 )
 {
